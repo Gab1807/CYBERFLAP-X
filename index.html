@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBERFLAP X - Futuristic Flappy Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="username-screen" class="screen active">
+        <div class="cyber-container">
+            <h1 class="glow-title">CYBERFLAP <span class="accent">X</span></h1>
+            <p class="subtitle">ENTER PILOT CREDENTIALS</p>
+            <div class="input-group">
+                <input type="text" id="username-input" placeholder="Enter Username..." maxlength="15" autocomplete="off">
+            </div>
+            <button id="btn-save-username" class="cyber-btn primary">CONTINUE</button>
+        </div>
+    </div>
+
+    <div id="menu-screen" class="screen">
+        <div class="cyber-container">
+            <h1 class="glow-title">CYBERFLAP <span class="accent">X</span></h1>
+            <div class="menu-user-badge">PILOT: <span id="display-username">--</span></div>
+            <div class="menu-highscore-badge">BEST SCORE: <span id="menu-highscore">0</span></div>
+            
+            <div class="menu-buttons">
+                <button id="btn-play" class="cyber-btn primary">PLAY</button>
+                <button id="btn-how-to-play" class="cyber-btn secondary">HOW TO PLAY</button>
+                <button id="btn-settings" class="cyber-btn secondary">SETTINGS</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="howto-screen" class="screen">
+        <div class="cyber-container">
+            <h2 class="section-title">HOW TO PLAY</h2>
+            <div class="instructions-box">
+                <p>🚀 <span>Controls:</span> Press SPACE, CLICK, or TAP to activate thrusters and flap upward.</p>
+                <p>⚡ <span>Obstacles:</span> Avoid the glowing cyber pillars.</p>
+                <p>🎯 <span>Scoring:</span> Navigate safely through grid gaps to earn telemetry points.</p>
+                <p>📈 <span>Progression:</span> Grid velocity increases progressively over time. Stay sharp!</p>
+            </div>
+            <button id="btn-howto-back" class="cyber-btn secondary">BACK TO MENU</button>
+        </div>
+    </div>
+
+    <div id="settings-screen" class="screen">
+        <div class="cyber-container">
+            <h2 class="section-title">SYSTEM SETTINGS</h2>
+            <div class="settings-options">
+                <div class="setting-item">
+                    <span>SOUND FX</span>
+                    <button id="btn-toggle-sound" class="cyber-toggle active">ON</button>
+                </div>
+                <div class="setting-item">
+                    <span>PILOT PROFILE</span>
+                    <button id="btn-change-user" class="cyber-btn small">CHANGE</button>
+                </div>
+                <div class="setting-item">
+                    <span>PURGE HIGH SCORE</span>
+                    <button id="btn-reset-score" class="cyber-btn danger small">RESET</button>
+                </div>
+            </div>
+            <button id="btn-settings-back" class="cyber-btn secondary">BACK TO MENU</button>
+        </div>
+    </div>
+
+    <div id="game-screen" class="screen">
+        <div id="hud">
+            <div class="hud-left">
+                <div class="hud-label">PILOT</div>
+                <div id="hud-username" class="hud-value">--</div>
+            </div>
+            <div class="hud-center">
+                <div class="hud-label">SCORE</div>
+                <div id="hud-score" class="hud-value">0</div>
+            </div>
+            <div class="hud-right">
+                <div class="hud-label">BEST</div>
+                <div id="hud-best" class="hud-value">0</div>
+            </div>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <div id="gameover-screen" class="screen">
+        <div class="cyber-container gameover-box">
+            <h2 class="gameover-title">CRITICAL FAILURE</h2>
+            <div class="results-grid">
+                <div class="result-row"><span>PILOT</span> <span id="go-username">--</span></div>
+                <div class="result-row"><span>FINAL SCORE</span> <span id="go-score">0</span></div>
+                <div class="result-row"><span>PERSONAL BEST</span> <span id="go-best">0</span></div>
+            </div>
+            <div id="new-highscore-alert" class="hidden glow-alert">NEW HIGH SCORE RECORDED!</div>
+            <div class="menu-buttons">
+                <button id="btn-restart" class="cyber-btn primary">PLAY AGAIN</button>
+                <button id="btn-gameover-menu" class="cyber-btn secondary">MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
